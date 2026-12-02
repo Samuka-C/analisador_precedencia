@@ -4,11 +4,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-/**
- * @brief Constrói o digrafo reverso, invertendo todos os arcos.
- *
- * Se existe um arco u -> v em G, será criado v -> u em G^R.
- */
+
 void obter_matriz_transposta(
     grafo* grafo,
     int numero_vertices,
@@ -47,12 +43,6 @@ void obter_matriz_transposta(
     }
 }
 
-/**
- * @brief Primeira passagem do Kosaraju-Sharir.
- *
- * Executa DFS no digrafo reverso e registra a ordem
- * de finalização de cada vértice.
- */
 static void dfs_post(
     int numero_vertices,
     int matriz[][numero_vertices],
@@ -89,12 +79,6 @@ static void dfs_post(
     (*contador_post)++;
 }
 
-/**
- * @brief Segunda passagem do Kosaraju-Sharir.
- *
- * Executa DFS no grafo original, atribuindo o mesmo
- * identificador a todos os vértices da componente.
- */
 static void dfs_componente(
     grafo* grafo,
     int vertice,
@@ -239,14 +223,7 @@ int obter_componentes_fortemente_conexas(
     return id;
 }
 
-/**
- * @brief Verifica se uma componente fortemente conexa
- * possui pelo menos um ciclo dirigido.
- *
- * Uma componente com dois ou mais vértices é cíclica.
- * Uma componente com apenas um vértice só é cíclica
- * quando possui um arco para si mesma.
- */
+
 int componente_eh_ciclica(
     grafo* grafo,
     int componente[],
@@ -280,13 +257,7 @@ int componente_eh_ciclica(
     return 0;
 }
 
-/**
- * @brief Constrói o grafo condensado.
- *
- * Cada vértice da condensação representa uma componente.
- * Os arcos internos das componentes são descartados.
- * Arcos entre componentes diferentes são preservados.
- */
+
 void obter_matriz_condensacao(
     grafo* grafo,
     int componente[],
