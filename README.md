@@ -21,7 +21,7 @@ Para cada grafo em **grafos_teste/** que representa uma sequencia de tarefas, fa
 
 2. baixar algum compilador de C caso não tenha
 
-3. garantir que ambos estão no PATH (variavel de sistema) para que possam ser usados do terminal
+3. garantir que o `make` e o compilador estejam no PATH (variavel de sistema). Para o GCC instalado pelo MSYS2 no local padrao, adicione `C:\msys64\ucrt64\bin` ao PATH; a pasta `include` nao substitui a pasta `bin`
 
 4. Editar o Makefile para o compilador de C instalado
 
