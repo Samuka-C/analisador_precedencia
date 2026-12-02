@@ -1,10 +1,12 @@
 #include <logger.h>
 #include <grafos.h>
 #include <leitor_grafo.h>
-#include <algoritimos_grafos.h>
+#include <algoritmos_grafos.h>
+#include <componentes_fortemente_conexas.h>
 
 #include <stdio.h>
 #include <dirent.h>
+#include <string.h>
 
 #define NUMERO_PROCESSADORES_TESTE 4
 
@@ -48,6 +50,39 @@ void analisar_grafo(grafo* grafo)
 
     printf("grafo de tarefas:\n");
     printar_grafo(grafo);
+
+    printf("\n");
+
+    /*
+     * Identificar componentes fortemente conexas.
+     */
+    int componente[grafo->numero_vertices];
+
+    int numero_componentes =
+        obter_componentes_fortemente_conexas(grafo, componente);
+
+    if (numero_componentes < 0)
+    {
+        log_error("erro ao identificar componentes fortemente conexas");
+        return;
+    }
+
+    printf("componentes fortemente conexas:\n");
+
+    exibir_componentes_fortemente_conexas(
+        grafo,
+        componente,
+        numero_componentes
+    );
+
+    /*
+     * Construir e exibir a condensação.
+     */
+    exibir_grafo_condensado(
+        grafo,
+        componente,
+        numero_componentes
+    );
 
     printf("\n");
 
