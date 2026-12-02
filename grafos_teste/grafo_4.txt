@@ -1,0 +1,6 @@
+3
+preparar memoria
+inicializar processador
+carregar programa
+0->2
+1->2
