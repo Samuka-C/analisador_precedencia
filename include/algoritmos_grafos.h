@@ -1,5 +1,5 @@
-#ifndef GRAFOS_ALGORITIMOS
-#define GRAFOS_ALGORITIMOS
+#ifndef GRAFOS_ALGORITMOS
+#define GRAFOS_ALGORITMOS
 
 #include <grafos.h>
 
@@ -28,5 +28,6 @@ void obter_ordem_topologica(grafo* grafo, int array_vertices[]);
  * @attention todos os pontos vazios na matriz_saida teram o valor -1
  */
 void obter_matriz_topologica(grafo* grafo, int numero_colunas, int matriz_saida[][numero_colunas]);
+
 
 #endif

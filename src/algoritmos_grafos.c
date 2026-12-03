@@ -1,4 +1,4 @@
-#include <algoritimos_grafos.h>
+#include <algoritmos_grafos.h>
 
 #include <logger.h>
 #include <stdlib.h>
@@ -63,9 +63,9 @@ int detectar_ciclo(grafo* grafo)
 }
 
 /**
- * @brief procura por vertices com grau zero não concluidos, e os escreve em um buffer.
+ * @brief procura por vertices com grau de entrada zero não concluidos, e os escreve em um buffer.
  * 
- * @return 1 caso foi possivel encontrar vertices com grau zero não concluidos, 0 caso contrário.
+ * @return 1 caso foi possivel encontrar vertices com grau de entrada zero não concluidos, 0 caso contrário.
  */
 int procurar_vertices_grau_zero(grafo* grafo, enum estado_vertice estado[], int grau_entrada[], int buffer_vertices[], int* tamanho_buffer)
 {
@@ -89,7 +89,7 @@ int procurar_vertices_grau_zero(grafo* grafo, enum estado_vertice estado[], int 
 }
 
 /**
- * @brief obtem um vertice de grau zero não visitado. marca ele como concluido e diminui o grau dos seus filhos
+ * @brief obtem um vertice de grau de entrada zero não visitado. marca ele como concluido e diminui o grau dos seus filhos
  * 
  * @param grafo grafo a qual os vertices pertecem
  * @param estado vetor de estado dos vertices
@@ -100,7 +100,6 @@ int procurar_vertices_grau_zero(grafo* grafo, enum estado_vertice estado[], int 
  */
 int obter_vertice_grau_zero(grafo* grafo, enum estado_vertice* estado, int* grau_entrada, int* vertice_saida)
 {
-    int encontrou_vertice = 0;
 
     for (int vertice = 0; vertice < grafo->numero_vertices; vertice++)
     {
@@ -275,11 +274,9 @@ void obter_matriz_topologica(grafo* grafo, int numero_colunas, int matriz_saida[
                 grau_entrada[vertice_filho]--;
             }
 
-            // vertice finalizado
             estado[vertice] = concluido;
             tamanho_buffer--;
 
-            // mover local de escrita na matriz
             index_coluna++;
         }
 
